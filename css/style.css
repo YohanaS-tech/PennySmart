@@ -14,7 +14,7 @@
 body {
     background-color: var(--background-color);
     color: var(--text-color);
-    margin:3opx;
+    margin: 30px;
     font-family:Arial,sans-serif;
 }
 
@@ -40,7 +40,7 @@ p {
     border: 1px solid #e5e7eb;
 }
 /* Mobile responsive layout */
-@media (max-wedith:600px) {
+@media (max-width:600px) {
     body {
         margin:10px;
     }
@@ -203,4 +203,8 @@ h1 {
     font-size: 13px;
     color: var(--text-color);
     margin-top: 10px;
+}
+
+.priority-label {
+    display: inline-block;
 }
