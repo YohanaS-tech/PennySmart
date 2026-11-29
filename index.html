@@ -1,143 +1,233 @@
+
 <!DOCTYPE html>
-    <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>PennySmart | Personal Finance</title>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PennySmart helps you plan purchases and manage your personal budget.">
+    <title>PennySmart | Personal Finance</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand" href="#dashboard">PennySmart</a>
+        <nav aria-label="Main navigation">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#income">Income</a>
+            <a href="#purchases">Purchases</a>
+            <a href="#savings">Savings</a>
+        </nav>
+    </header>
 
-            <link rel="stylesheet" href="css/style.css">
-        </head>
-        <body>
-            <header class="navbar">
+    <main class="page-container">
+        <section id="dashboard" class="welcome-section">
+            <p class="eyebrow">YOUR FINANCIAL SPACE</p>
+            <h1>Welcome to PennySmart</h1>
+            <p>Make every penny count. Take control of your money, one decision at a time.</p>
+        </section>
 
-                <div class="brand">
-                    <h1>PennySmart</h1>
+        <section class="summary-grid" aria-label="Financial summary">
+            <article class="summary-card balance-card">
+                <p class="card-label">Available balance</p>
+                <p class="summary-value" id="available-balance">$0.00</p>
+                <p class="summary-note">Money currently available to spend</p>
+            </article>
+
+            <article class="summary-card">
+                <p class="card-label">Total spent</p>
+                <p class="summary-value" id="total-spent">$0.00</p>
+                <p class="summary-note">Purchases recorded so far</p>
+            </article>
+
+            <article class="summary-card">
+                <p class="card-label">Planned purchases</p>
+                <p class="summary-value" id="planned-total">$0.00</p>
+                <p class="summary-note" id="planned-count">0 outstanding items</p>
+            </article>
+        </section>
+
+        <section class="panel budget-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BUDGET OVERVIEW</p>
+                    <h2>Your budget</h2>
                 </div>
-                <nav>
-                    <a href="#dashboard">Dashboard</a>
-                    <a href="#purchases">Purchases</a>
-                    <a href="#savings">Savings</a>
-                    <a href="#settings">Settings</a>
-                </nav>
-                
-            </header>
-            <main>
-                <section id="dashboard" class="welcome-section">
-                    <div>
-                        <p class="welcome-label">YOUR FINANCIAL SPACE</p>
-                        <h2>Welcome to PennySmart</h2>
-                        <p> Make every penny count. Take control of your money, one decision at a time.</p>
+            </div>
+
+            <form id="budget-form" class="inline-form">
+                <div class="field">
+                    <label for="monthly-budget-input">Set your starting budget ($)</label>
+                    <input type="number" id="monthly-budget-input" min="0" step="0.01" placeholder="e.g. 80" required>
+                </div>
+                <button type="submit">Save budget</button>
+            </form>
+
+            <p id="budget-message" class="message" aria-live="polite"></p>
+
+            <div class="progress-heading">
+                <span>Budget used</span>
+                <strong id="progress-label">Set a budget to see your progress.</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-bar" id="progress-bar"
+                     role="progressbar"
+                     aria-label="Budget spending progress"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0"></div>
+            </div>
+        </section>
+
+        <div class="content-grid">
+
+            <!-- Income Section -->
+            <section id="income" class="panel">
+                <p class="eyebrow">MONEY IN</p>
+                <h2>Add income</h2>
+                <p class="section-description">Record additional money whenever you receive it.</p>
+
+                <form id="income-form" class="stacked-form">
+                    <div class="field">
+                        <label for="income-source">Income source</label>
+                        <input type="text" id="income-source" placeholder="e.g. Scholarship allowance" required>
                     </div>
-                </section>
-                <div class="dashboard-grid">
-                    <section class="dashboard-card">
-                        <h2>Monthly Budget</h2>
-                        <form id="budget-form">
-                            <label for="monthly-budget-input">
-                                Enter Your monthly budget:
-                            </label>
-                            <input
-                            type="number"
-                            id="monthly-budget-input"
-                            placeholder="Enter amount"
-                            min="0"
-                            step="0.01"
-                            required>
-                            <button type="submit">Save Budget </button>
-                        </form>
-                        <p id="budget-message"></p>
-                        <div class="progress-container">
-                            <div
-                            class="progress-bar" 
-                            role="progressbar" 
-                            aria-label="Monthly budget spending progress"
-                            aria-valuenow="0"
-                            aria-valuemin="0"
-                            aria-valuemax="100">
-                            
-                            </div> /* This is the progress bar that will show the budget spending progress. 
-                            It is currently set to 0% and will be updated dynamically based 
-                            on the user's spending. */
 
-                        </div>
-                        <p class="progress-label"> Budget progress will appear heare.</p>
-                    </section>
-                    <section class="dashboard-card balance-card">
-                        <h2>Available Balance</h2>
-                        <p class="balanced-label"> Your current balance</p>
-                        <p class="balance-amount" id="available-balance">Not set yet</p>
-                    </section>
-                    <section class="dashboard-card" id="purchases">
-                        <h2>Planned Purchases</h2>
-                        <div class="purchase-plan">
-                            <h3>Your Purchase Plan</h3>
+                    <div class="field">
+                        <label for="income-amount">Amount ($)</label>
+                        <input type="number" id="income-amount" min="0.01" step="0.01" placeholder="e.g. 50" required>
+                    </div>
 
-                            <div id="planned-purchase-list">
-                                <p id="empty-plan-message">No planned Purchases yet.</p>
-                            </div>
-                        </div>
-                        <form id="plan-form">
-                            <h3>Plan a Purchase </h3>
-                            <label for="plan-item-name">Item name:</label>
-                            <input
-                                type="text"
-                                id="plan-item-name"
-                                placeholder="e.g. Cerave Cleanser"
-                                required >
-                            <label for="estimated-price">Estimated price($):</label>
-                            <input 
-                                type="number"
-                                id="estimated-price"
-                                placeholder="e.g. 12"
-                                min="0.01"
-                                step="0.01"
-                                required >
-                            <label for="purchase-priority">Priority</label> 
-                            <select id="purchase-priority" required>
-                                <option value="">Choose priority</option>
-                                <option value="must-have">Must have</option>
-                                <option value="important">Important</option>
-                                <option value="optional">Optional</option>
+                    <button type="submit">Add income</button>
+                </form>
 
-                            </select>
-                            
-                            <button type="submit">Add to Plan</button>
-                        </form>
-                        <form id="expense-form">
-                            <label for="expense-name">Item Name:</label>
-                            <input 
-                            type="text"
-                            id="expense-name"
-                            placeholder="e.g. Cerave Cleanser"
-                            required> 
-                            <label for="expense-price"> Actual Price($):</label>
-                            <input 
-                            type="number"
-                            id="expense-price"
-                            placeholder="e.g. 12"
-                            min="0.01"
-                            step="0.01"
-                            required> 
-                            <button type="submit"> Add Purchase </button>
-                        </form>
-                        <div class="purchase-history">
-                            <h3> Purchased Items </h3>
-
-                            <div id="purchase-list">
-                                <p  id="empty-purchase-message"> No purchases yet.</p>
-                            </div>
-                            <p id="total-spent">
-                                Total spent: $0.00 
-                            </p>
-                        </div>
-                    </section>
+                <h3 class="subheading">Income history</h3>
+                <div id="income-list" class="record-list">
+                    <p class="empty-state" id="empty-income-message">No additional income recorded yet.</p>
                 </div>
-                </section>
-            </main>
+            </section>
 
-            <footer>
-                <p>PennySmart © 2026</p>
-            </footer>
-            <script src="js/app.js"></script>
-        </body>
-    </html>
+            <!-- Planned Purchases Section -->
+            <section id="purchases" class="panel">
+                <p class="eyebrow">PLAN BEFORE YOU SPEND</p>
+                <h2>Plan a purchase</h2>
+                <p class="section-description">Add an item, estimate its price and decide how important it is.</p>
+
+                <form id="plan-form" class="stacked-form">
+                    <div class="field">
+                        <label for="plan-item-name">Item name</label>
+                        <input type="text" id="plan-item-name" placeholder="e.g. CeraVe Cleanser" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="estimated-price">Estimated price ($)</label>
+                        <input type="number" id="estimated-price" min="0.01" step="0.01" placeholder="e.g. 12" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="purchase-priority">Priority</label>
+                        <select id="purchase-priority" required>
+                            <option value="">Choose priority</option>
+                            <option value="must-have">Must have</option>
+                            <option value="important">Important</option>
+                            <option value="optional">Optional</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">Add to plan</button>
+                </form>
+
+                <div class="list-heading">
+                    <h3 class="subheading">Your outstanding plan</h3>
+                    <span class="small-note">Not counted as spent</span>
+                </div>
+
+                <div id="planned-purchase-list" class="record-list">
+                    <p class="empty-state" id="empty-plan-message">No planned purchases yet.</p>
+                </div>
+            </section>
+
+            <!-- Actual Purchases Section -->
+            <section class="panel purchase-panel">
+                <p class="eyebrow">MONEY OUT</p>
+                <h2>Record a purchase</h2>
+                <p class="section-description">Record what you actually paid. You can link it to a planned item.</p>
+
+                <form id="expense-form" class="stacked-form">
+                    <div class="field">
+                        <label for="purchase-plan-select">Link to a planned item (optional)</label>
+                        <select id="purchase-plan-select">
+                            <option value="">Unplanned purchase</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="expense-name">Item name</label>
+                        <input type="text" id="expense-name" placeholder="e.g. CeraVe Cleanser" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="expense-price">Actual price ($)</label>
+                        <input type="number" id="expense-price" min="0.01" step="0.01" placeholder="e.g. 14" required>
+                    </div>
+
+                    <p id="purchase-warning" class="message" aria-live="polite"></p>
+
+                    <button type="submit">Add purchase</button>
+                </form>
+
+                <div class="list-heading">
+                    <h3 class="subheading">Purchase history</h3>
+                    <strong id="total-spent-inline">$0.00 spent</strong>
+                </div>
+
+                <div id="purchase-list" class="record-list">
+                    <p class="empty-state" id="empty-purchase-message">No purchases yet.</p>
+                </div>
+            </section>
+
+            <!-- Savings Section -->
+            <section id="savings" class="panel">
+                <p class="eyebrow">MONEY TO KEEP</p>
+                <h2>Savings allocation</h2>
+                <p class="section-description">Set aside part of your available balance. This is a simple allocation tracker for this phase.</p>
+
+                <form id="savings-form" class="stacked-form">
+                    <div class="field">
+                        <label for="savings-amount">Amount to move into savings ($)</label>
+                        <input type="number" id="savings-amount" min="0.01" step="0.01" placeholder="e.g. 10" required>
+                    </div>
+
+                    <button type="submit">Move to savings</button>
+                </form>
+
+                <p class="savings-value" id="savings-balance">$0.00</p>
+                <p class="small-note">Total allocated to savings</p>
+
+                <button type="button" class="button-secondary" id="withdraw-savings-button">
+                    Move savings back to available balance
+                </button>
+
+                <p id="savings-message" class="message" aria-live="polite"></p>
+            </section>
+        </div>
+
+        <!-- Reset Section -->
+        <section class="panel reset-panel">
+            <div>
+                <h2>Reset demo data</h2>
+                <p class="section-description">This clears the information saved in this browser. Use it when you want to start testing from scratch.</p>
+            </div>
+
+            <button type="button" class="button-danger" id="reset-button">
+                Reset PennySmart
+            </button>
+        </section>
+    </main>
+
+    <footer>
+        <p>PennySmart © 2026 · Built one step at a time.</p>
+    </footer>
+</body>
+</html>
